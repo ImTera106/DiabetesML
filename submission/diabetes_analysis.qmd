@@ -1,0 +1,198 @@
+---
+title: "Diabetes Classification Using Health Indicators"
+subtitle: "Machine Learning Final Project"
+author: "[Your name / group members]"
+format:
+  pdf:
+    documentclass: article
+    papersize: letter
+    fontsize: 11pt
+    geometry: margin=1in
+    number-sections: true
+    toc: false
+    colorlinks: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+<!-- This is a report skeleton. Replace bracketed prompts with your own results and remove unused subsections. Rubric points are recorded in comments, not in the rendered headings. -->
+
+# Public Health Motivation
+
+<!-- Rubric 1: 2 points. Problem, dataset, research question. -->
+
+## Background and significance
+
+[Explain why diabetes is a public health concern, why identifying individuals with diabetes matters, and how routinely collected health indicators could support screening or population health assessment. Cite relevant public health evidence.]
+
+## Dataset and study population
+
+This project uses the diabetes health indicators dataset derived from the 2015 Behavioral Risk Factor Surveillance System (BRFSS). The binary outcome is `Diabetes_binary`, and the predictors include 21 health, lifestyle, healthcare access, and demographic indicators.
+
+[Describe the original survey, the selected 50/50 dataset, the analytic sample size, inclusion criteria, class distribution, and how the outcome is defined. Verify these details against the dataset documentation. Explain how the balanced sample differs from a population-representative sample.]
+
+## Research question
+
+How accurately can machine learning models classify existing diabetes status using routinely collected health indicators, and what trade-offs between predictive performance and interpretability are relevant to public health applications?
+
+# Machine Learning Workflow
+
+## Data processing and exploratory analysis
+
+<!-- Rubric 2: Data processing, 1 point. -->
+
+[Describe what was checked and what was actually done, including the justification for each preprocessing choice.]
+
+| Processing step | Decision and justification |
+|:----------------|:--------------------------|
+| Missing values and invalid codes | [Findings and handling] |
+| Duplicate observations | [Checks and decision] |
+| Feature creation or selection | [Features added, retained, or excluded and why] |
+| Categorical and ordinal variables | [Encoding approach] |
+| Numerical transformations and scaling | [Method and model-specific rationale] |
+| Class distribution | [Observed balance and implications] |
+
+[Summarize important distributions, associations, or potential leakage identified during EDA. Insert one or two purposeful figures or a summary table, rather than every exploratory plot.]
+
+<!-- Example figure syntax (replace with your actual filename):
+![Distribution of selected predictors by diabetes status.](../results/figures/eda.png){#fig-eda width=85%}
+-->
+
+## Model selection and technical foundations
+
+<!-- Rubric 2: Model selection, 0.5 point; understanding technical ideas, 2 points. -->
+
+[Introduce the selected models and explain why comparing their different assumptions and levels of flexibility addresses the research question. The following two subsections are provisional; add or replace models to match the analysis actually performed.]
+
+### Logistic regression
+
+[Explain the relationship between predictors and the log-odds of diabetes, how predicted probabilities are obtained, how parameters are estimated, and any regularization used. Discuss the linearity assumption on the log-odds scale and why this model is an interpretable baseline.]
+
+$$
+\log\left(\frac{p(\mathbf{x})}{1-p(\mathbf{x})}\right)
+=\beta_0+\sum_{j=1}^{p}\beta_j x_j.
+$$
+
+[State which hyperparameters were considered and why, if applicable.]
+
+### Decision tree
+
+[Explain recursive binary splitting, the split criterion used (e.g., Gini impurity), terminal-node predictions, and how tree depth, leaf size, or pruning controls complexity. Explain why a tree can capture nonlinear relationships and interactions among health indicators.]
+
+[State which hyperparameters were considered and why, if applicable.]
+
+<!-- Add another subsection for each additional model actually fitted. For each, cover the learning mechanism, assumptions, complexity controls, and motivation. -->
+
+## Evaluation design and metrics
+
+<!-- Rubric 2: Evaluation metrics, 0.5 point; validation, 0.5 point; fair comparison, 0.5 point. -->
+
+### Training and validation strategy
+
+[Report the actual stratified training/test proportions, sample sizes, random seed, and cross-validation design if used. Explain how the split preserves outcome proportions and how preprocessing and hyperparameter tuning were restricted to training data. Keep the test set untouched until final evaluation.]
+
+[Explain how all models were evaluated fairly: the same observations, outcome, test set, and CV folds (if applicable), with model-appropriate preprocessing and comparable tuning effort. State how any classification threshold was determined without using test outcomes.]
+
+### Performance metrics
+
+[Select the primary metric before comparing test results. Justify the secondary metrics based on public health consequences. Retain only the metrics actually reported.]
+
+| Metric | Interpretation and rationale |
+|:-------|:-----------------------------|
+| ROC-AUC | Discrimination across classification thresholds. |
+| Sensitivity | Proportion of diabetes cases correctly identified; relevant to missed cases. |
+| Specificity | Proportion of non-cases correctly identified; relevant to false alerts. |
+| Precision | Proportion of positive predictions that are true cases; depends on prevalence. |
+| Accuracy | Overall proportion correctly classified; interpret in light of the sample's class balance. |
+| F1-score | Harmonic mean of precision and sensitivity, if useful for the objective. |
+
+## Model training, evaluation, and comparison
+
+### Training and hyperparameter tuning
+
+[Describe how each model was fitted, the candidate hyperparameters, the tuning criterion, and the final selected settings. Report training or cross-validation results, including variability across folds if available.]
+
+| Model | Selected settings | Mean CV score | CV SD |
+|:------|:------------------|:--------------|:------|
+| Logistic regression | TBD | TBD | TBD |
+| Decision tree | TBD | TBD | TBD |
+
+[Remove the CV columns if cross-validation was not performed; describe the validation method actually used instead.]
+
+### Held-out test performance
+
+[Insert the final comparison table using results from the same held-out test set. Report threshold-dependent metrics at the stated threshold and explain any uncertainty estimates, if computed.]
+
+| Model | ROC-AUC | Sens. | Spec. | Accuracy | F1 |
+|:------|--------:|------:|------:|---------:|---:|
+| Logistic regression | TBD | TBD | TBD | TBD | TBD |
+| Decision tree | TBD | TBD | TBD | TBD | TBD |
+
+[Insert an ROC curve comparing all models and a confusion matrix or other threshold-specific summary, as appropriate. Explain what differences mean rather than repeating the numbers.]
+
+<!-- Example:
+![ROC curves on the held-out test set.](../results/figures/roc_comparison.png){#fig-roc width=80%}
+-->
+
+### Bias-variance trade-off
+
+<!-- Rubric 2: Part of the 1-point comparison beyond metrics. -->
+
+[Compare model complexity, training versus validation performance using the same metric, and variability across CV folds if available. Discuss evidence of underfitting or overfitting and how regularization, tree depth, or other complexity controls affect generalization. Distinguish empirical evidence from theoretical expectations; a train-validation gap alone does not directly measure bias or variance.]
+
+| Model | Training score | Validation score | Train-validation gap |
+|:------|---------------:|-----------------:|---------------------:|
+| Logistic regression | TBD | TBD | TBD |
+| Decision tree | TBD | TBD | TBD |
+
+### Interpretability versus flexibility
+
+<!-- Rubric 2: Remaining part of the 1-point comparison beyond metrics. -->
+
+[Compare how readily each model can be explained, its ability to capture nonlinearities and interactions, and the observed performance benefit or cost of greater flexibility. Consider whether a more complex model offers enough practical benefit to justify using it instead of a simpler model. A shallow tree may be interpretable; a deep tree may not be.]
+
+[State which model you would favor for the stated public health objective and explain the trade-off using actual results.]
+
+# Public Health Insights
+
+## Interpretation and implications
+
+<!-- Rubric 3: Interpretation, 1 point. -->
+
+[Report the most important findings and influential health indicators, using an interpretation method appropriate for each model (e.g., logistic coefficients or odds ratios, tree decision rules, or permutation importance). Specify direction only where the method supports it. Distinguish predictive associations from causal effects.]
+
+[Translate the model's sensitivity, specificity, and errors into potential public health consequences. Discuss how the findings could inform risk assessment, screening research, or resource allocation, without claiming that the model is ready for clinical deployment. Explain why predicting existing diabetes status is different from forecasting future diabetes onset.]
+
+## Limitations
+
+<!-- Rubric 3: Limitations, 1 point. Cover data, models, workflow and their implications. -->
+
+**Data limitations.** [Discuss cross-sectional design, self-reported indicators, potential selection and measurement bias, and the historical survey year. Explain the implications of the artificially balanced sample for prevalence, precision, and probability calibration in a real screening population.]
+
+**Model limitations.** [Discuss model assumptions, overfitting, interpretability, potentially omitted predictors, and whether performance was assessed across demographic subgroups.]
+
+**Workflow and generalizability.** [Discuss internal versus external validation, uncertainty in performance estimates, potential survey-design limitations, and what additional validation or calibration would be necessary before public health use.]
+
+## Conclusion
+
+[In a short paragraph, answer the research question, identify the preferred model and its main trade-off, state the public health implication, and identify the most important limitation or next step.]
+
+# References {.unnumbered}
+
+[Add dataset documentation, BRFSS/CDC references, relevant public health literature, and methodological references. Use a BibTeX bibliography if desired.]
+
+<!-- Final rubric checklist (not rendered):
+- [ ] Public health motivation: problem, dataset, research question (2)
+- [ ] Data processing (1)
+- [ ] Model selection and justification (0.5)
+- [ ] Metrics and justification (0.5)
+- [ ] Technical understanding of each model (2)
+- [ ] CV and/or train-test split (0.5)
+- [ ] Fair model comparison (0.5)
+- [ ] Bias-variance AND interpretability-flexibility comparison (1)
+- [ ] Public health interpretation (1)
+- [ ] Data, model, and workflow limitations (1)
+Total: 10 points.
+-->

@@ -1,0 +1,16 @@
+# Existing notebook settings; paths are relative to the project root.
+data:
+  raw_dir: data/raw
+  dataset: diabetes_binary_5050split_health_indicators_BRFSS2015.csv
+  reference_dataset: diabetes_binary_health_indicators_BRFSS2015.csv
+  target: Diabetes_binary
+split:
+  test_size: 0.20
+  random_state: 42
+  stratify: true
+results:
+  figures_dir: results/figures
+  tables_dir: results/tables
+submission:
+  analysis_html: submission/diabetes_analysis.html
+  presentation_pdf: submission/presentation.pdf
