@@ -1,7 +1,7 @@
 # Diabetes Health Indicators
 
 
-Project files are organized in the requested layout. The existing workspace directory remains named `DiabetesHealth`; commands below run from this directory.
+In progress...
 
 # Repository Structure
 ```text
