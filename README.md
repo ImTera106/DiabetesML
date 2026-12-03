@@ -3,28 +3,42 @@
 
 Project files are organized in the requested layout. The existing workspace directory remains named `DiabetesHealth`; commands below run from this directory.
 
-
+# Repository Structure
 ```text
-DiabetesHealth/
+DiabeteML/
 ├── config/
 │   └── config.yaml
+│
 ├── data/
 │   └── raw/
+│
 ├── src/
+│   ├── __init__.py
 │   ├── preprocessing.py
 │   ├── modeling.py
 │   ├── evaluation.py
-│   └── visualization.py
+│   ├── visualization.py
+│   └── tools.py
+│
 ├── results/
 │   ├── figures/
 │   └── tables/
+│
 ├── submission/
-│   ├── Quick.ipynb
+│   ├── diabetes_analysis.ipynb
 │   ├── diabetes_analysis.qmd
-│   ├── diabetes_analysis.html  # pending report completion and rendering
-│   └── presentation.pdf       # pending presentation creation
+│   ├── diabetes_analysis.pdf
+│   └── presentation.pdf
+│
+├── tests/
+│   └── test_tools.py
+│
 ├── docs/
-│   └── handoff.md
+│   ├── handoff.md
+│   └── mcp_integration.md
+│
+├── mcp_server.py
+├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
